@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Ankommen in Deutschland: die ersten Schritte der Reihe nach, mit offiziellen Links. Arriving in Germany: the first steps in order, with official links.">
+<title>Ankommen in Deutschland | Arriving in Germany – Lilo</title>
+<style>
+:root {
+  --bg: #F4F3EF; --surface: #FFFFFF; --fg: #1D1C1A; --muted: #6A665F; --line: #E3E0DA;
+  --accent: #0E6B5C; --accent-ink: #FFFFFF; --accent-soft: #0E6B5C1A; --note: #9A5B00;
+  --font: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --step--1: 0.875rem; --step-0: 1.0625rem; --step-1: 1.25rem; --step-2: 1.625rem;
+  --step-3: clamp(2rem, 1.4rem + 2.6vw, 3.25rem);
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #161615; --surface: #222120; --fg: #EDEBE6; --muted: #A39F97; --line: #34322F;
+    --accent: #5CC0AC; --accent-ink: #0D1F1B; --accent-soft: #5CC0AC1F; --note: #E0A54A; color-scheme: dark; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font); font-size: var(--step-0); line-height: 1.55; }
+.wrap { max-width: 860px; margin: 0 auto; padding-inline: 20px; }
+a { color: var(--accent); text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+h1, h2, h3 { text-wrap: balance; margin: 0; line-height: 1.15; }
+h2 { font-size: var(--step-2); font-weight: 700; letter-spacing: -0.01em; }
+p { margin: 0; }
+.muted { color: var(--muted); }
+#site[data-lang="de"] [data-l="en"], #site[data-lang="en"] [data-l="de"] { display: none !important; }
+
+.top { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; align-items: center; gap: 20px; min-height: 60px; }
+.brand { font-weight: 700; font-size: 1.375rem; letter-spacing: -0.02em; color: var(--fg); text-decoration: none; }
+.seg { display: inline-flex; padding: 2px; border-radius: 9px; background: var(--line); margin-inline-start: auto; }
+.seg button { font: inherit; font-size: 0.8125rem; font-weight: 600; color: var(--fg); border: 0; background: transparent; border-radius: 7px; min-width: 40px; height: 32px; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--surface); box-shadow: 0 1px 3px rgba(0,0,0,.14); }
+
+.hero { padding-block: 56px 40px; }
+.hero h1 { font-size: var(--step-3); font-weight: 700; letter-spacing: -0.025em; }
+.hero .lead { margin-top: 18px; font-size: var(--step-1); line-height: 1.5; max-width: 40ch; }
+.hero .note { margin-top: 16px; max-width: 60ch; font-size: var(--step--1); color: var(--note); }
+.key { margin-top: 22px; display: flex; gap: 10px; align-items: center; font-size: var(--step--1); color: var(--muted); }
+
+.phases { list-style: none; margin: 0 0 8px; padding: 0; display: flex; gap: 8px; flex-wrap: wrap; }
+.phases a { display: inline-block; font-size: var(--step--1); font-weight: 600; text-decoration: none; background: var(--surface); color: var(--fg); border-radius: 999px; padding: 6px 14px; border: 1px solid var(--line); }
+.phases a:hover { border-color: var(--accent); color: var(--accent); }
+
+section.phase { padding-block: 40px; border-top: 1px solid var(--line); scroll-margin-top: 70px; }
+.phase-head { display: grid; gap: 6px; margin-bottom: 20px; }
+.when { font-size: var(--step--1); font-weight: 600; color: var(--accent); }
+
+.list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.item { background: var(--surface); border-radius: 14px; padding: 16px 18px; display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 12px; }
+.item input { width: 22px; height: 22px; margin: 2px 0 0; accent-color: var(--accent); cursor: pointer; }
+.item h3 { font-size: var(--step-0); font-weight: 650; display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+.item p { margin-top: 4px; color: var(--fg); }
+.item .links { margin-top: 6px; font-size: var(--step--1); display: flex; gap: 6px 16px; flex-wrap: wrap; }
+.item:has(input:checked) h3 { color: var(--muted); }
+.lilo { font-size: 0.75rem; font-weight: 600; color: var(--accent); background: var(--accent-soft); border-radius: 10px; padding: 2px 8px; white-space: nowrap; }
+
+.closing { padding-block: 40px 24px; border-top: 1px solid var(--line); display: grid; gap: 12px; max-width: 64ch; }
+footer { border-top: 1px solid var(--line); padding-block: 28px 48px; font-size: var(--step--1); }
+footer .wrap { display: flex; gap: 20px; flex-wrap: wrap; justify-content: space-between; }
+footer nav { display: flex; gap: 20px; flex-wrap: wrap; }
+
+@media (max-width: 520px) {
+  .wrap { padding-inline: 16px; }
+  .hero { padding-block: 36px 28px; }
+  .item { padding: 14px; }
+}
+@media print {
+  .top, .phases, footer nav { display: none; }
+  body { background: #fff; }
+  .item { border: 1px solid #ccc; break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<div id="site" data-lang="de">
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html">Lilo</a>
+    <div class="seg" role="group" aria-label="Sprache / Language">
+      <button type="button" id="btn-de" aria-pressed="true">DE</button>
+      <button type="button" id="btn-en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section class="hero">
+  <h1><span data-l="de">Ankommen in Deutschland</span><span data-l="en">Arriving in Germany</span></h1>
+  <p class="lead"><span data-l="de">Die ersten Schritte der Reihe nach: vor der Reise, in den ersten Tagen und in den ersten Monaten.</span><span data-l="en">The first steps in order: before you travel, in your first days and in your first months.</span></p>
+  <p class="note"><span data-l="de">Jeder Schritt verweist auf die offizielle Stelle. Regeln ändern sich: Diese Seite wurde am 15. Dezember 2026 geprüft. Sie ist keine Rechtsberatung; was für Sie gilt, sagt Ihnen die zuständige Behörde.</span><span data-l="en">Every step links to the official source. Rules change: this page was checked on 15 December 2026. It is not legal advice; the responsible office tells you what applies to you.</span></p>
+  <p class="key"><span class="lilo"><span data-l="de">Lilo hilft</span><span data-l="en">Lilo helps</span></span><span data-l="de">Diese Schritte kann Lilo für Sie auf Deutsch erledigen oder vorbereiten.</span><span data-l="en">Lilo can do or prepare these steps for you in German.</span></p>
+</section>
+
+<ul class="phases" aria-label="Abschnitte / Sections">
+  <li><a href="#vorher"><span data-l="de">Vor der Reise</span><span data-l="en">Before you travel</span></a></li>
+  <li><a href="#tage"><span data-l="de">Die ersten Tage</span><span data-l="en">The first days</span></a></li>
+  <li><a href="#wochen"><span data-l="de">Die ersten zwei Wochen</span><span data-l="en">The first two weeks</span></a></li>
+  <li><a href="#monate"><span data-l="de">Die ersten drei Monate</span><span data-l="en">The first three months</span></a></li>
+  <li><a href="#wohnung"><span data-l="de">Eine Wohnung finden</span><span data-l="en">Finding a flat</span></a></li>
+</ul>
+
+<!-- 1 -->
+<section class="phase" id="vorher">
+  <div class="phase-head">
+    <span class="when"><span data-l="de">Im Heimatland</span><span data-l="en">In your home country</span></span>
+    <h2><span data-l="de">Vor der Reise</span><span data-l="en">Before you travel</span></h2>
+  </div>
+  <ul class="list">
+    <li class="item"><input type="checkbox" id="c1" aria-labelledby="t1"><div>
+      <h3 id="t1"><span data-l="de">Visum für einen langen Aufenthalt</span><span data-l="en">Visa for a long stay</span></h3>
+      <p><span data-l="de">Wer nicht aus der EU kommt, braucht für Arbeit oder Studium meist ein nationales Visum (D-Visum). Sie beantragen es bei der deutschen Auslandsvertretung in Ihrem Land.</span><span data-l="en">If you come from outside the EU, you usually need a national visa (D visa) to work or study. You apply at the German embassy or consulate in your country.</span></p>
+      <p class="links"><a href="https://www.make-it-in-germany.com/en/visa-residence">Make it in Germany</a><a href="https://india.diplo.de/"><span data-l="de">Deutsche Vertretungen in Indien</span><span data-l="en">German missions in India</span></a></p>
+    </div></li>
+    <li class="item"><input type="checkbox" id="c2" aria-labelledby="t2"><div>
+      <h3 id="t2"><span data-l="de">Krankenversicherung ab dem ersten Tag</span><span data-l="en">Health insurance from day one</span></h3>
+      <p><span data-l="de">Ab dem Tag der Ankunft brauchen Sie eine gültige Krankenversicherung. Bis Ihre deutsche Versicherung beginnt, hilft eine Reisekrankenversicherung aus dem Heimatland.</span><span data-l="en">From the day you arrive you need valid health insurance. Until your German insurance starts, travel health insurance from your home country covers the gap.</span></p>
+      <p class="links"><a href="https://www.make-it-in-germany.com/en/living-in-germany/healthcare/insurance/">Make it in Germany</a></p>
+    </div></li>
+    <li class="item"><input type="checkbox" id="c3" aria-labelledby="t3"><div>
+      <h3 id="t3"><span data-l="de">Abschlüsse anerkennen lassen</span><span data-l="en">Recognition of your qualification</span></h3>
+      <p><span data-l="de">Prüfen Sie früh, ob Ihr Beruf eine Anerkennung braucht. Das offizielle Portal zeigt es für jeden Beruf. Die Hotline „Arbeiten und Leben in Deutschland" antwortet auf Deutsch und Englisch: +49 30 1815-1111.</span><span data-l="en">Check early whether your profession needs recognition. The official portal shows it for every profession. The hotline "Working and Living in Germany" answers in German and English: +49 30 1815-1111.</span></p>
+      <p class="links"><a href="https://www.anerkennung-in-deutschland.de/">Anerkennung in Deutschland</a></p>
+    </div></li>
+    <li class="item"><input type="checkbox" id="c4" aria-labelledby="t4"><div>
+      <h3 id="t4"><span data-l="de">Dokumente mitnehmen</span><span data-l="en">Bring your documents</span></h3>
+      <p><span data-l="de">Reisepass, Visum, Arbeits- oder Studienvertrag, Zeugnisse und Urkunden (Geburt, Ehe) im Original. Fragen Sie vorher, welche davon eine beglaubigte Übersetzung brauchen.</span><span data-l="en">Passport, visa, work or study contract, certificates and civil documents (birth, marriage) in the original. Ask beforehand which of them need a certified translation.</span></p>
+    </div></li>
+    <li class="item"><input type="checkbox" id="c5" aria-labelledby="t5"><div>
+      <h3 id="t5"><span data-l="de">Eine Bleibe für die ersten Wochen</span><span data-l="en">Somewhere to stay for the first weeks</span></h3>
+      <p><span data-l="de">Ein möbliertes Zimmer oder eine Wohnung auf Zeit reicht für den Anfang. Wichtig: Für die Anmeldung brauchen Sie eine Bestätigung des Vermieters (Wohnungsgeberbestätigung).</span><span data-l="en">A furnished room or a short-term flat is enough to start with. Important: to register your address you need a confirmation from your landlord (Wohnungsgeberbestätigung).</span></p>
+      <p class="links"><a href="#wohnung"><span data-l="de">Eine Wohnung finden</span><span data-l="en">Finding a flat</span></a></p>
+    </div></li>
+    <li class="item"><input type="checkbox" id="c6" aria-labelledby="t6"><div>
+      <h3 id="t6"><span data-l="de">Führerschein</span><span data-l="en">Driving licence</span></h3>
+      <p><span data-l="de">Mit einem indischen Führerschein dürfen Sie bis zu sechs Monate in Deutschland fahren. Danach brauchen Sie einen deutschen Führerschein, mit theoretischer und praktischer Prüfung. Für andere Länder gelten eigene Regeln.</span><span data-l="en">With an Indian licence you may drive in Germany for up to six months. After that you need a German licence, with a theory and a practical test. Other countries have their own rules.</span></p>
+      <p class="links"><a href="https://india.diplo.de/in-en/service/1908670-1908670"><span data-l="de">Deutsche Botschaft Neu-Delhi</span><span data-l="en">German Embassy New Delhi</span></a></p>
+    </div></li>
+  </ul>
+</section>
+
+<!-- 2 -->
+<section class="phase" id="tage">
+  <div class="phase-head">
+    <span class="when"><span data-l="de">Nach der Ankunft</span><span data-l="en">After you arrive</span></span>
+    <h2><span data-l="de">Die ersten Tage</span><span data-l="en">The first days</span></h2>
+  </div>
+  <ul class="list">
+    <li class="item"><input type="checkbox" id="c7" aria-labelledby="t7"><div>
+      <h3 id="t7"><span data-l="de">SIM-Karte</span><span data-l="en">SIM card</span></h3>
+      <p><span data-l="de">Prepaid-Karten gibt es im Supermarkt, in der Drogerie und im Handyladen. Vor dem Freischalten wird Ihre Identität geprüft, zum Beispiel mit dem Reisepass, im Laden oder per Video. Ein Vertrag mit Laufzeit braucht meist ein deutsches Bankkonto.</span><span data-l="en">Prepaid cards are sold in supermarkets, drugstores and phone shops. Before the card works, your identity is checked, for example with your passport, in the shop or by video call. A contract with a fixed term usually needs a German bank account.</span></p>
+    </div></li>
+    <li class="item"><input type="checkbox" id="c8" aria-labelledby="t8"><div>
+      <h3 id="t8"><span data-l="de">Bus und Bahn</span><span data-l="en">Buses and trains</span></h3>
+      <p><span data-l="de">Das Deutschlandticket gilt im ganzen Nah- und Regionalverkehr in Deutschland. Es kostet 2026 63 Euro im Monat und ab 1. Januar 2027 66,80 Euro, nur im Abo.</span><span data-l="en">The Deutschlandticket is valid on all local and regional transport across Germany. It costs 63 euros a month in 2026 and 66.80 euros from 1 January 2027, by subscription only.</span></p>
+      <p class="links"><a href="https://www.bundesregierung.de/breg-de/schwerpunkte/wirksam-regieren/deutschlandticket-2134074"><span data-l="de">Bundesregierung</span><span data-l="en">Federal Government</span></a></p>
+    </div></li>
+    <li class="item"><input type="checkbox" id="c9" aria-labelledby="t9"><div>
+      <h3 id="t9"><span data-l="de">Essen und Einkaufen</span><span data-l="en">Food and shopping</span> <span class="lilo"><span data-l="de">Lilo hilft</span><span data-l="en">Lilo helps</span></span></h3>
+      <p><span data-l="de">Supermärkte gibt es überall; viele Städte haben auch asiatische und indische Lebensmittelläden. An Sonn- und Feiertagen haben die meisten Geschäfte geschlossen, also am Samstag einkaufen. Auf viele Flaschen und Dosen gibt es Pfand, das Sie am Automaten im Supermarkt zurückbekommen.</span><span data-l="en">There are supermarkets everywhere, and many cities also have Asian and Indian grocery shops. Most shops are closed on Sundays and public holidays, so shop on Saturday. Many bottles and cans carry a deposit (Pfand), which you get back at a machine in the supermarket.</span></p>
+      <p class="muted" style="margin-top:6px;font-size:var(--step--1)"><span data-l="de">Lilo zeigt Geschäfte in der Nähe und bestellt etwas zum Abholen, zum Beispiel eine Torte.</span><span data-l="en">Lilo shows shops nearby and orders things for pickup, such as a cake.</span></p>
+    </div></li>
+    <li class="item"><input type="checkbox" id="c10" aria-labelledby="t10"><div>
+      <h3 id="t10"><span data-l="de">Notrufnummern merken</span><span data-l="en">Know the emergency numbers</span> <span class="lilo"><span data-l="de">Lilo hilft</span><span data-l="en">Lilo helps</span></span></h3>
+      <p><span data-l="de">112 für Rettungsdienst und Feuerwehr, 110 für die Polizei, 116 117 für den ärztlichen Bereitschaftsdienst, wenn die Praxis geschlossen ist.</span><span data-l="en">112 for an ambulance or the fire brigade, 110 for the police, 116 117 for a doctor on call when practices are closed.</span></p>
+      <p class="muted" style="margin-top:6px;font-size:var(--step--1)"><span data-l="de">Lilos Notfall-Knopf zeigt die Nummern und Sätze auf Deutsch, die Sie am Telefon sagen können.</span><span data-l="en">Lilo's emergency button shows the numbers and German sentences you can say on the phone.</span></p>
+    </div></li>
+  </ul>
+</section>
+
+<!-- 3 -->
+<section class="phase" id="wochen">
+  <div class="phase-head">
+    <span class="when"><span data-l="de">Innerhalb von 14 Tagen</span><span data-l="en">Within 14 days</span></span>
+    <h2><span data-l="de">Die ersten zwei Wochen</span><span data-l="en">The first two weeks</span></h2>
+  </div>
+  <ul class="list">
+    <li class="item"><input type="checkbox" id="c11" aria-labelledby="t11"><div>
+      <h3 id="t11"><span data-l="de">Wohnung anmelden (Anmeldung)</span><span data-l="en">Register your address (Anmeldung)</span> <span class="lilo"><span data-l="de">Lilo hilft</span><span data-l="en">Lilo helps</span></span></h3>
+      <p><span data-l="de">Innerhalb von zwei Wochen nach dem Einzug melden Sie sich beim Bürgeramt Ihrer Stadt an. Mitbringen: Reisepass und die Bestätigung des Vermieters. Die Anmeldebescheinigung brauchen Sie danach für fast alles.</span><span data-l="en">Within two weeks of moving in, you register at your town's Bürgeramt. Bring your passport and your landlord's confirmation. You will need the registration certificate for almost everything after that.</span></p>
+      <p class="links"><a href="https://www.bamf.de/EN/Themen/MigrationAufenthalt/ZuwandererDrittstaaten/Migrathek/ErsteSchritte/ersteschritte-node.html"><span data-l="de">BAMF: Erste Schritte</span><span data-l="en">BAMF: First steps</span></a></p>
+    </div></li>
+    <li class="item"><input type="checkbox" id="c12" aria-labelledby="t12"><div>
+      <h3 id="t12"><span data-l="de">Steuer-ID kommt per Post</span><span data-l="en">Your tax ID comes by post</span> <span class="lilo"><span data-l="de">Lilo hilft</span><span data-l="en">Lilo helps</span></span></h3>
+      <p><span data-l="de">Nach der Anmeldung bekommen Sie Ihre Steuer-Identifikationsnummer automatisch per Brief, meist innerhalb weniger Wochen. Ihr Arbeitgeber braucht sie. Schreiben Sie Ihren Namen an den Briefkasten.</span><span data-l="en">After you register, your tax ID (Steuer-ID) arrives automatically by letter, usually within a few weeks. Your employer needs it. Put your name on your letterbox.</span></p>
+    </div></li>
+    <li class="item"><input type="checkbox" id="c13" aria-labelledby="t13"><div>
+      <h3 id="t13"><span data-l="de">Bankkonto</span><span data-l="en">Bank account</span> <span class="lilo"><span data-l="de">Lilo hilft</span><span data-l="en">Lilo helps</span></span></h3>
+      <p><span data-l="de">Jeder, der sich rechtmäßig in der EU aufhält, hat das Recht auf ein Basiskonto. Mitbringen: Reisepass und Anmeldebescheinigung, für das Gehalt auch den Arbeitsvertrag.</span><span data-l="en">Everyone legally resident in the EU has the right to a basic bank account (Basiskonto). Bring your passport and registration certificate, and your work contract for your salary.</span></p>
+      <p class="links"><a href="https://www.bundesregierung.de/breg-de/aktuelles/basiskonto-faq-1769190"><span data-l="de">Bundesregierung: Basiskonto</span><span data-l="en">Federal Government: basic account</span></a></p>
+      <p class="muted" style="margin-top:6px;font-size:var(--step--1)"><span data-l="de">Lilo fragt eine Bank in Ihrer Nähe auf Deutsch nach einem Termin.</span><span data-l="en">Lilo asks a bank near you for an appointment, in German.</span></p>
+    </div></li>
+    <li class="item"><input type="checkbox" id="c14" aria-labelledby="t14"><div>
+      <h3 id="t14"><span data-l="de">Rundfunkbeitrag</span><span data-l="en">Broadcasting fee</span></h3>
+      <p><span data-l="de">Nach dem Einzug melden Sie Ihre Wohnung beim Beitragsservice an. Der Beitrag gilt pro Wohnung, nicht pro Person: 18,36 Euro im Monat. Nutzen Sie nur rundfunkbeitrag.de; andere Seiten verlangen Geld für diesen kostenlosen Schritt.</span><span data-l="en">After moving in, you register your flat with the contribution service. The fee is per flat, not per person: 18.36 euros a month. Use only rundfunkbeitrag.de; other sites charge money for this free step.</span></p>
+      <p class="links"><a href="https://www.rundfunkbeitrag.de/welcome/english/">rundfunkbeitrag.de</a></p>
+    </div></li>
+    <li class="item"><input type="checkbox" id="c15" aria-labelledby="t15"><div>
+      <h3 id="t15"><span data-l="de">Krankenkasse wählen</span><span data-l="en">Choose your health insurer</span></h3>
+      <p><span data-l="de">Als Arbeitnehmer wählen Sie eine gesetzliche Krankenkasse; Ihr Arbeitgeber meldet Sie dort an. Die Versichertenkarte kommt per Post.</span><span data-l="en">As an employee you choose a public health insurer, and your employer registers you there. Your insurance card arrives by post.</span></p>
+    </div></li>
+  </ul>
+</section>
+
+<!-- 4 -->
+<section class="phase" id="monate">
+  <div class="phase-head">
+    <span class="when"><span data-l="de">Bis zum Ende des Visums</span><span data-l="en">Before your visa ends</span></span>
+    <h2><span data-l="de">Die ersten drei Monate</span><span data-l="en">The first three months</span></h2>
+  </div>
+  <ul class="list">
+    <li class="item"><input type="checkbox" id="c16" aria-labelledby="t16"><div>
+      <h3 id="t16"><span data-l="de">Aufenthaltstitel</span><span data-l="en">Residence permit</span> <span class="lilo"><span data-l="de">Lilo hilft</span><span data-l="en">Lilo helps</span></span></h3>
+      <p><span data-l="de">Beantragen Sie den Aufenthaltstitel bei der Ausländerbehörde rechtzeitig, bevor Ihr Visum abläuft. Termine sind oft knapp, also früh anfragen.</span><span data-l="en">Apply for your residence permit at the Ausländerbehörde in good time before your visa expires. Appointments are often scarce, so ask early.</span></p>
+      <p class="links"><a href="https://www.make-it-in-germany.com/en/visa-residence/procedure/apply-for-visa">Make it in Germany</a></p>
+      <p class="muted" style="margin-top:6px;font-size:var(--step--1)"><span data-l="de">Lilo findet die zuständige Behörde für Ihre Postleitzahl und zeigt, wie sie Termine vergibt.</span><span data-l="en">Lilo finds the office responsible for your postcode and shows how it gives appointments.</span></p>
+    </div></li>
+    <li class="item"><input type="checkbox" id="c17" aria-labelledby="t17"><div>
+      <h3 id="t17"><span data-l="de">Hausarzt</span><span data-l="en">Family doctor</span> <span class="lilo"><span data-l="de">Lilo hilft</span><span data-l="en">Lilo helps</span></span></h3>
+      <p><span data-l="de">Suchen Sie sich früh eine Hausarztpraxis, nicht erst, wenn Sie krank sind. Viele Praxen nehmen nur nach Anfrage neue Patienten auf.</span><span data-l="en">Find a family doctor early, not only when you are ill. Many practices take new patients only on request.</span></p>
+      <p class="muted" style="margin-top:6px;font-size:var(--step--1)"><span data-l="de">Lilo fragt Praxen in Ihrer Nähe auf Deutsch, auf Wunsch nach jemandem, der Ihre Sprache spricht.</span><span data-l="en">Lilo asks practices near you in German, and if you like, for someone who speaks your language.</span></p>
+    </div></li>
+    <li class="item"><input type="checkbox" id="c18" aria-labelledby="t18"><div>
+      <h3 id="t18"><span data-l="de">Deutsch lernen</span><span data-l="en">Learn German</span></h3>
+      <p><span data-l="de">Fragen Sie die Ausländerbehörde, ob Sie an einem Integrationskurs teilnehmen dürfen oder müssen. Seit 2026 gibt es weniger Plätze für freiwillige Teilnehmer; Volkshochschulen und Sprachschulen bieten auch eigene Kurse an.</span><span data-l="en">Ask the Ausländerbehörde whether you may or must attend an integration course. Since 2026 there are fewer places for voluntary participants; adult education centres (Volkshochschule) and language schools also run their own courses.</span></p>
+      <p class="links"><a href="https://www.make-it-in-germany.com/en/arriving-living/learn-german-integration/integration-courses">Make it in Germany</a><a href="https://www.bamf.de/EN/Themen/Integration/ZugewanderteTeilnehmende/Integrationskurse/TeilnahmeKosten/Titelab2005/titelab2005.html">BAMF</a></p>
+    </div></li>
+    <li class="item"><input type="checkbox" id="c19" aria-labelledby="t19"><div>
+      <h3 id="t19"><span data-l="de">Führerschein umschreiben</span><span data-l="en">Change your driving licence</span> <span class="lilo"><span data-l="de">Lilo hilft</span><span data-l="en">Lilo helps</span></span></h3>
+      <p><span data-l="de">Wenn Sie in Deutschland fahren wollen, beginnen Sie früh: Antrag bei der Führerscheinstelle, Fahrschule, Prüfung. Die sechs Monate gehen schnell vorbei.</span><span data-l="en">If you want to drive in Germany, start early: application at the Führerscheinstelle, driving school, test. Six months pass quickly.</span></p>
+      <p class="muted" style="margin-top:6px;font-size:var(--step--1)"><span data-l="de">Lilo zeigt den Weg zur Führerscheinstelle und fragt Fahrschulen nach einem Termin.</span><span data-l="en">Lilo shows the way to the Führerscheinstelle and asks driving schools for an appointment.</span></p>
+    </div></li>
+    <li class="item"><input type="checkbox" id="c20" aria-labelledby="t20"><div>
+      <h3 id="t20"><span data-l="de">Mit Kindern</span><span data-l="en">With children</span> <span class="lilo"><span data-l="de">Lilo hilft</span><span data-l="en">Lilo helps</span></span></h3>
+      <p><span data-l="de">Kindergeld beantragen Sie bei der Familienkasse. Für Kita und Schule ist Ihre Stadt zuständig.</span><span data-l="en">You apply for child benefit (Kindergeld) at the Familienkasse. Your town is responsible for nursery and school places.</span></p>
+      <p class="links"><a href="https://www.arbeitsagentur.de/familie-und-kinder"><span data-l="de">Familienkasse</span><span data-l="en">Familienkasse</span></a></p>
+    </div></li>
+  </ul>
+</section>
+
+<!-- 5 -->
+<section class="phase" id="wohnung">
+  <div class="phase-head">
+    <span class="when"><span data-l="de">Jederzeit</span><span data-l="en">Any time</span></span>
+    <h2><span data-l="de">Eine Wohnung finden</span><span data-l="en">Finding a flat</span></h2>
+  </div>
+  <ul class="list">
+    <li class="item"><input type="checkbox" id="c21" aria-labelledby="t21"><div>
+      <h3 id="t21"><span data-l="de">Wo suchen</span><span data-l="en">Where to look</span> <span class="lilo"><span data-l="de">Lilo hilft</span><span data-l="en">Lilo helps</span></span></h3>
+      <p><span data-l="de">Die großen Wohnungsportale, für WG-Zimmer WG-Gesucht. Fragen Sie auch die städtischen Wohnungsgesellschaften nach freien Wohnungen und der Warteliste. Mit geringem Einkommen kann Ihnen die Stadt einen Wohnberechtigungsschein ausstellen.</span><span data-l="en">The big flat portals, and WG-Gesucht for rooms in shared flats. Also ask the local housing companies about free flats and their waiting list. On a low income, your town can issue a housing permit (Wohnberechtigungsschein).</span></p>
+      <p class="links"><a href="https://www.immobilienscout24.de/">ImmoScout24</a><a href="https://www.immowelt.de/">Immowelt</a><a href="https://www.kleinanzeigen.de/s-wohnung-mieten/c203">Kleinanzeigen</a><a href="https://www.wg-gesucht.de/">WG-Gesucht</a></p>
+      <p class="muted" style="margin-top:6px;font-size:var(--step--1)"><span data-l="de">Lilo fragt die Wohnungsgesellschaften in Ihrer Stadt auf Deutsch. Lilo hat keine Partnerschaft mit diesen Portalen und bekommt kein Geld von ihnen.</span><span data-l="en">Lilo asks the housing companies in your town in German. Lilo has no partnership with these portals and is not paid by them.</span></p>
+    </div></li>
+    <li class="item"><input type="checkbox" id="c22" aria-labelledby="t22"><div>
+      <h3 id="t22"><span data-l="de">Kaution</span><span data-l="en">Deposit</span></h3>
+      <p><span data-l="de">Die Kaution darf höchstens drei Monatsmieten ohne Nebenkosten betragen, und Sie dürfen sie in drei Raten zahlen.</span><span data-l="en">The deposit may be at most three months' rent without service charges, and you may pay it in three instalments.</span></p>
+    </div></li>
+    <li class="item"><input type="checkbox" id="c23" aria-labelledby="t23"><div>
+      <h3 id="t23"><span data-l="de">Vorsicht vor Betrug</span><span data-l="en">Watch out for scams</span></h3>
+      <p><span data-l="de">Zahlen Sie nie für eine Wohnung, die Sie nicht gesehen haben, und nie vor dem Mietvertrag. Ein „Vermieter im Ausland", der Geld vorab will, ist ein Warnzeichen.</span><span data-l="en">Never pay for a flat you have not seen, and never before the rental contract. A "landlord abroad" who wants money in advance is a warning sign.</span></p>
+      <p class="links"><a href="https://www.verbraucherzentrale.nrw/wissen/vertraege-reklamation/abzocke/fakewohnungen-im-internet-so-erkennen-sie-gefaelschte-immobilienanzeigen-27576">Verbraucherzentrale NRW</a></p>
+    </div></li>
+    <li class="item"><input type="checkbox" id="c24" aria-labelledby="t24"><div>
+      <h3 id="t24"><span data-l="de">Hilfe beim Mietvertrag</span><span data-l="en">Help with the rental contract</span></h3>
+      <p><span data-l="de">Mietervereine prüfen Verträge und helfen bei Problemen mit dem Vermieter, für einen kleinen Mitgliedsbeitrag.</span><span data-l="en">Tenants' associations (Mieterverein) check contracts and help with landlord problems, for a small membership fee.</span></p>
+      <p class="links"><a href="https://mieterbund.de/mieterverein-vor-ort/"><span data-l="de">Mieterverein vor Ort</span><span data-l="en">Find a local Mieterverein</span></a></p>
+    </div></li>
+  </ul>
+</section>
+
+<section class="closing">
+  <h2><span data-l="de">Lilo erledigt den deutschen Teil</span><span data-l="en">Lilo does the German part</span></h2>
+  <p><span data-l="de">Sie schreiben in Ihrer Sprache, was Sie brauchen. Lilo findet die richtige Stelle, schreibt ihr auf Deutsch und bringt die Antwort übersetzt zurück. Lilo ist in der Testphase und startet 2027.</span><span data-l="en">You write what you need in your own language. Lilo finds the right place, writes to it in German and brings the answer back translated. Lilo is in its test phase and launches in 2027.</span></p>
+  <p class="muted"><span data-l="de">Lilo selbst gibt keine Rechts-, Steuer- oder medizinische Beratung.</span><span data-l="en">Lilo itself gives no legal, tax or medical advice.</span></p>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="muted"><span data-l="de">Geprüft am 15. Dezember 2026</span><span data-l="en">Checked on 15 December 2026</span></span>
+    <nav aria-label="Rechtliches">
+      <a href="index.html">Lilo</a>
+      <a href="impressum.html">Impressum</a>
+      <a href="datenschutz.html"><span data-l="de">Datenschutz</span><span data-l="en">Privacy</span></a>
+    </nav>
+  </div>
+</footer>
+
+</div>
+<script>
+(function () {
+  var site = document.getElementById('site');
+  var bDe = document.getElementById('btn-de');
+  var bEn = document.getElementById('btn-en');
+  function setLang(l) {
+    site.setAttribute('data-lang', l);
+    document.documentElement.lang = l;
+    bDe.setAttribute('aria-pressed', l === 'de');
+    bEn.setAttribute('aria-pressed', l === 'en');
+    try { localStorage.setItem('lilo-lang', l); } catch (e) {}
+  }
+  var saved = null;
+  try { saved = localStorage.getItem('lilo-lang'); } catch (e) {}
+  setLang(saved === 'en' ? 'en' : 'de');
+  bDe.addEventListener('click', function () { setLang('de'); });
+  bEn.addEventListener('click', function () { setLang('en'); });
+  var boxes = document.querySelectorAll('.item input[type=checkbox]');
+  var done = {};
+  try { done = JSON.parse(localStorage.getItem('lilo-ankommen') || '{}') || {}; } catch (e) { done = {}; }
+  boxes.forEach(function (b) {
+    b.checked = !!done[b.id];
+    b.addEventListener('change', function () {
+      done[b.id] = b.checked;
+      try { localStorage.setItem('lilo-ankommen', JSON.stringify(done)); } catch (e) {}
+    });
+  });
+})();
+</script>
+</body>
+</html>
