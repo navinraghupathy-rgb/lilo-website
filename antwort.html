@@ -109,7 +109,7 @@ footer .wrap { display: flex; gap: 20px; flex-wrap: wrap; }
             <label class="field">Uhrzeit<input type="time" id="time" step="300"></label>
           </div>
         </fieldset>
-        <label class="field" id="price-field" hidden style="margin-top:16px">Preis (freiwillig), zum Beispiel „38 €“<input type="text" id="price" maxlength="40" autocomplete="off"></label>
+        <label class="field" id="price-field" hidden style="margin-top:16px">Preis (Pflichtfeld), zum Beispiel „38 €“<input type="text" id="price" maxlength="40" autocomplete="off" aria-required="true"></label>
       </div>
 
       <fieldset id="part-reasons" hidden>
@@ -148,6 +148,7 @@ footer .wrap { display: flex; gap: 20px; flex-wrap: wrap; }
   var contact = '<a href="mailto:kontakt@liloapp.de">kontakt@liloapp.de</a>';
   var match = decodeURIComponent((location.hash || '').slice(1)).match(/^(termin|annehmen|absage)\.([A-Za-z0-9_-]{43})$/);
   var $ = function (id) { return document.getElementById(id); };
+  var needPrice = 'Der Preis fehlt noch. Ohne Preis können Sie die Bestellung nicht annehmen. Zum Beispiel: 38 €.';
   var data = null;
   var mode = null;
 
@@ -311,7 +312,11 @@ footer .wrap { display: flex; gap: 20px; flex-wrap: wrap; }
       }
       if (!body.date || !body.time) return fail('Bitte wählen Sie einen Tag und eine Uhrzeit.');
       if (body.date < data.today) return fail('Bitte wählen Sie einen Tag ab heute.');
-      if (mode === 'annehmen') body.price = $('price').value.trim();
+      if (mode === 'annehmen') {
+        body.price = $('price').value.trim();
+        // An order is never accepted without a price (27 December 2026).
+        if (!/[1-9]/.test(body.price)) { $('price').focus(); return fail(needPrice); }
+      }
     }
     $('send').disabled = true;
     $('form-error').hidden = true;
@@ -320,6 +325,7 @@ footer .wrap { display: flex; gap: 20px; flex-wrap: wrap; }
         if (answer.state === 'answered') return showAnswered(answer, answer.httpStatus === 200);
         if (answer.state && answer.state !== 'open') return showNote(answer.state);
         if (answer.error === 'need_time') return fail('Bitte wählen Sie einen Tag ab heute und eine Uhrzeit.');
+        if (answer.error === 'need_price') return fail(needPrice);
         if (answer.error === 'need_reason') return fail('Bitte wählen Sie einen Grund oder schreiben Sie einen kurzen Hinweis.');
         fail('Das hat leider nicht geklappt. Bitte versuchen Sie es noch einmal oder antworten Sie einfach auf die E-Mail.');
       })
